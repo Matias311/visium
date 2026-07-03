@@ -521,15 +521,13 @@ ul {
   box-shadow: var(--shadow-md);
 }
 
-.summary-card::after {
-  content: "";
+.background-img {
   position: absolute;
-  right: -22px;
-  bottom: -22px;
-  width: 92px;
-  height: 92px;
-  border-radius: 18px;
-  background: rgb(255 255 255 / 0.08);
+  bottom: 0px;
+  right: 0px;
+  width: 3rem;
+  height: 3rem;
+  opacity: 5%;
 }
 
 .summary-card > span {
