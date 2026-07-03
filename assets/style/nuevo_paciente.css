@@ -1,0 +1,27 @@
+/* Layout base — paso 2: sidebar vacío + área principal */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fb;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.page-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar-vacio {
+    background: #fff;
+    border-right: 1px solid #dce4ef;
+}
+
+.main-area {
+    background: #f4f7fb;
+}
