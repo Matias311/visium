@@ -1,13 +1,9 @@
-/* Layout base — paso 2: sidebar vacío + área principal */
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     background: #f4f7fb;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Tahoma, sans-serif;
     min-height: 100vh;
 }
 
@@ -22,6 +18,66 @@ body {
     border-right: 1px solid #dce4ef;
 }
 
-.main-area {
-    background: #f4f7fb;
+.main-area { padding: 24px; }
+
+.page-header {
+    background: #fff;
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    padding: 20px;
 }
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-top h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #1d3557;
+    flex: 1;
+}
+
+.header-top input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+}
+
+.btn-nuevo {
+    background: #1d4ed8;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #d9e6f8;
+}
+
+.breadcrumbs {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.breadcrumbs a { color: #1d4ed8; text-decoration: none; }
