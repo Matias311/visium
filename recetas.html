@@ -102,11 +102,11 @@
 
                 <td><strong>OD</strong></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="esfera"></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="cilindro"></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="eje"></td>
 
             </tr>
 
@@ -114,11 +114,11 @@
 
                 <td><strong>OI</strong></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="esfera1"></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="cilindro1"></td>
 
-                <td><input type="text"></td>
+                <td><input type="text" id="eje1"></td>
 
             </tr>
 
@@ -132,7 +132,7 @@
 
             <label>Adición</label>
 
-            <input type="text">
+            <input type="text" id="adicion">
 
         </div>
 
@@ -144,7 +144,7 @@
 
             <label>Distancia Pupilar Lejos</label>
 
-            <input type="text">
+            <input type="text" id="pupilarLejos">
 
         </div>
 
@@ -152,7 +152,7 @@
 
             <label>Distancia Pupilar Cerca</label>
 
-            <input type="text">
+            <input type="text" id="pupilarCerca">
 
         </div>
 
@@ -164,7 +164,7 @@
 
             <label>Material</label>
 
-            <select>
+            <select id="material">
 
                 <option>Seleccione...</option>
 
@@ -186,7 +186,7 @@
 
             <label>Observaciones</label>
 
-            <textarea rows="5"></textarea>
+            <textarea rows="5" id="observaciones"></textarea>
 
         </div>
 
@@ -257,18 +257,21 @@
 
 <div class="acciones">
 
-    <button class="btn-guardar">
+    <button class="btn-guardar" id="GuardarReceta">
 
         Guardar Borrador
 
     </button>
 
-    <button class="btn-imprimir">
+    <button class="btn-imprimir"">
 
         Emitir Receta (PDF / Imprimir)
 
     </button>
 
 </div>
+
+
+<script src="js/receta.js"></script>
 </body>
 </html>
