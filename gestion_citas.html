@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visium - Gestion de Citas</title>
+    <link rel="stylesheet" href="assets/style/gestion_citas.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Menu principal">
+          <div class="brand">
+            <div class="brand-row">
+              <img
+                src="assets/img/logo.svg"
+                alt="Logo Visium"
+                class="brand-icon"
+              />
+              <h1>Visium</h1>
+            </div>
+            <p>Software de Gestion Optica</p>
+          </div>
+
+          <ul class="menu-list">
+            <li>
+              <!-- TODO: reemplazar el href  -->
+              <a href="#" class="menu-link">
+                <img
+                  src="assets/img/Container.svg"
+                  alt="Panel de control"
+                  aria-hidden="true"
+                />
+                <span>Panel de Control</span>
+              </a>
+            </li>
+            <li>
+              <!-- TODO: reemplazar el href  -->
+              <a href="#" class="menu-link">
+                <img
+                  src="assets/img/paciente.svg"
+                  alt="Seccion paciente"
+                  aria-hidden="true"
+                />
+                <span>Pacientes</span>
+              </a>
+            </li>
+            <li>
+              <a href="gestion_citas.html" class="menu-link active">
+                <img
+                  src="assets/img/citas.svg"
+                  alt="Seccion de citas"
+                  aria-hidden="true"
+                />
+                <span>Citas</span>
+              </a>
+            </li>
+            <li>
+              <a href="ficha_clinica.html" class="menu-link">
+                <img
+                  src="assets/img/ficha.svg"
+                  alt="Ficha clinica"
+                  aria-hidden="true"
+                />
+                <span>Ficha</span>
+              </a>
+            </li>
+            <li>
+              <!-- TODO: reemplazar el href  -->
+              <a href="#" class="menu-link">
+                <img
+                  src="assets/img/configuracion.svg"
+                  alt="Configuracion"
+                  aria-hidden="true"
+                />
+                <span>Configuracion</span>
+              </a>
+            </li>
+          </ul>
+
+          <ul class="menu-list sidebar-bottom">
+            <li>
+              <!-- TODO: reemplazar el href  -->
+              <a href="#" class="menu-link">
+                <img
+                  src="assets/img/soporte.svg"
+                  alt="Soporte"
+                  aria-hidden="true"
+                />
+                <span>Soporte</span>
+              </a>
+            </li>
+            <li>
+              <!-- TODO: reemplazar el href  -->
+              <a href="#" class="menu-link">
+                <img
+                  src="assets/img/cerrar-sesion.svg"
+                  alt="Cerrar Sesion"
+                  aria-hidden="true"
+                />
+                <span>Cerrar Sesion</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="app-content">
+        <header class="topbar">
+          <button class="back-button" type="button">
+            <img src="assets/img/arrow.svg" alt="Flecha" aria-hidden="true" />
+            <span>Citas</span>
+          </button>
+
+          <form class="search-box" role="search">
+            <img src="assets/img/search.svg" alt="buscar" aria-hidden="true" />
+            <input
+              type="search"
+              name="buscar"
+              placeholder="Buscar paciente o ID..."
+            />
+          </form>
+
+          <div class="topbar-actions">
+            <button class="btn btn-primary btn-sm" type="button">
+              <img
+                src="assets/img/nuevo-paciente.svg"
+                alt="nuevo paciente"
+                aria-hidden="true"
+              />
+              <span>Nuevo Paciente</span>
+            </button>
+
+            <span class="separator" aria-hidden="true"></span>
+
+            <button
+              class="icon-button"
+              type="button"
+              aria-label="Notificaciones"
+            >
+              <img
+                src="assets/img/campanita.svg"
+                alt="notificaciones"
+                aria-hidden="true"
+              />
+            </button>
+
+            <div class="profile">
+              <img src="assets/img/doctor.svg" alt="Foto del doctor" />
+              <span>Dr. Smith</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <section class="page-heading">
+            <div>
+              <h2>Gestion de Citas</h2>
+              <p>Lunes, 24 de Octubre de 2025</p>
+            </div>
+
+            <button class="btn btn-primary" type="button">
+              <img
+                src="assets/img/agendar.svg"
+                alt="Calendario agenda"
+                aria-hidden="true"
+              />
+              <span>Agendar Nueva Cita</span>
+            </button>
+          </section>
+
+          <section class="appointments-grid" aria-label="Gestion de agenda">
+            <aside class="calendar-column" aria-label="Calendario y resumen">
+              <article class="card calendar-card">
+                <div class="card-header">
+                  <h3>Octubre 2023</h3>
+                  <div class="card-actions">
+                    <button
+                      class="icon-button small"
+                      type="button"
+                      aria-label="Mes anterior"
+                    >
+                      &lt;
+                    </button>
+                    <button
+                      class="icon-button small"
+                      type="button"
+                      aria-label="Mes siguiente"
+                    >
+                      &gt;
+                    </button>
+                  </div>
+                </div>
+
+                <div class="calendar">
+                  <span>LU</span>
+                  <span>MA</span>
+                  <span>MI</span>
+                  <span>JU</span>
+                  <span>VI</span>
+                  <span>SA</span>
+                  <span>DO</span>
+
+                  <button class="muted" type="button">25</button>
+                  <button class="muted" type="button">26</button>
+                  <button class="muted" type="button">27</button>
+                  <button class="muted" type="button">28</button>
+                  <button class="muted" type="button">29</button>
+                  <button class="muted" type="button">30</button>
+                  <button type="button">1</button>
+
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button class="has-dot" type="button">4</button>
+                  <button class="danger-dot" type="button">5</button>
+                  <button type="button">6</button>
+                  <button type="button">7</button>
+                  <button type="button">8</button>
+
+                  <button type="button">9</button>
+                  <button type="button">10</button>
+                  <button type="button">11</button>
+                  <button class="selected" type="button">24</button>
+                  <button type="button">25</button>
+                  <button type="button">26</button>
+                  <button class="has-dot" type="button">27</button>
+
+                  <button type="button">28</button>
+                  <button type="button">29</button>
+                  <button type="button">30</button>
+                  <button type="button">31</button>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="density">
+                  <p>Densidad de citas</p>
+                  <div>
+                    <span><i class="dot normal"></i>Normal</span>
+                    <span><i class="dot high"></i>Alta ocupacion</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div>
+                  <span class="resumen-text">Resumen del dia</span>
+                  <br />
+                  <strong class="total-citas">12 Citas</strong>
+                </div>
+
+                <div class="summary-stats">
+                  <div>
+                    <strong>8</strong>
+                    <span>Confirmadas</span>
+                  </div>
+                  <div>
+                    <strong>3</strong>
+                    <span>Pendientes</span>
+                  </div>
+                  <div>
+                    <strong>1</strong>
+                    <span>Urgencias</span>
+                  </div>
+                </div>
+                <img
+                  src="assets/img/resumen-dia-background.svg"
+                  alt="resumen del dia"
+                  class="background-img"
+                />
+              </article>
+            </aside>
+
+            <section class="agenda-card card" aria-label="Agenda diaria">
+              <div class="agenda-header">
+                <div class="tabs-title">
+                  <h3>Agenda Diaria</h3>
+                  <div class="tabs" aria-label="Vista de agenda">
+                    <button class="active" type="button">Dia</button>
+                    <button type="button">Semana</button>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button
+                    class="icon-button filtro-btn"
+                    type="button"
+                    aria-label="Filtrar agenda"
+                  >
+                    <img
+                      src="/assets/img/filtro.svg"
+                      alt="filtrar"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button
+                    class="icon-button filtro-btn"
+                    type="button"
+                    aria-label="Imprimir agenda"
+                  >
+                    <img
+                      src="assets/img/imprimir.svg"
+                      alt="imprimir"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="timeline">
+                <div class="time-row">
+                  <time>08:00</time>
+                  <article class="appointment completed">
+                    <div class="appointment-icon">
+                      <img
+                        src="assets/img/user.svg"
+                        alt="usuario"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h4>Elena Martinez Soler</h4>
+                      <p>Examen General de Vista</p>
+                    </div>
+                    <span class="badge muted">Completado</span>
+                    <a href="#">Ver Notas</a>
+                  </article>
+                </div>
+
+                <div class="time-row active">
+                  <time>09:15</time>
+                  <article class="appointment selected">
+                    <div class="appointment-icon primary">
+                      <img
+                        src="assets/img/seguimiento.svg"
+                        alt="seguimiento"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h4>Javier Ruiz Gomez</h4>
+                      <p>Seguimiento de Glaucoma</p>
+                    </div>
+                    <span class="badge primary">En progreso</span>
+                    <button
+                      class="icon-button small"
+                      type="button"
+                      aria-label="Mas opciones"
+                    >
+                      <img
+                        src="assets/img/config.svg"
+                        alt="tres puntos"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </article>
+                </div>
+
+                <div class="time-row">
+                  <time>10:30</time>
+                  <article class="appointment">
+                    <div class="appointment-icon">
+                      <img
+                        src="assets/img/user.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h4>Sofia Castro Villalba</h4>
+                      <p>Consulta Pre-Operatoria</p>
+                    </div>
+                    <span class="badge info">Confirmado</span>
+                    <button class="btn btn-light" type="button">
+                      Reagendar
+                    </button>
+                    <button class="btn btn-danger-link" type="button">
+                      Cancelar
+                    </button>
+                  </article>
+                </div>
+
+                <div class="time-row">
+                  <time>11:45</time>
+                  <article class="appointment">
+                    <div class="appointment-icon">
+                      <img
+                        src="assets/img/user.svg"
+                        alt="user"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h4>Marcos Toledo</h4>
+                      <p>Glaucoma (OD)</p>
+                    </div>
+                    <span class="badge warning">Pendiente</span>
+                    <button class="btn btn-primary btn-xs" type="button">
+                      Confirmar
+                    </button>
+                    <button class="btn btn-danger-link" type="button">
+                      Cancelar
+                    </button>
+                  </article>
+                </div>
+
+                <div class="time-row break-row">
+                  <time>13:00</time>
+                  <div class="break-line">
+                    <span>Almuerzo / Descanso</span>
+                  </div>
+                </div>
+
+                <div class="time-row">
+                  <time>14:00</time>
+                  <button class="empty-slot" type="button">
+                    <img
+                      src="assets/img/mas.svg"
+                      alt="mas"
+                      aria-hidden="true"
+                    />
+                    <span>Disponible para cita</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="./js/gestion_citas.js"></script>
+  </body>
+</html>
