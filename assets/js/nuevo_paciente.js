@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'visium-nuevo-paciente';
 
 const campos = ['nombre', 'rut', 'fecha', 'telefono', 'email'];
+const progresoCampos = ['nombre', 'rut', 'fecha', 'sexo', 'telefono', 'email', 'motivo'];
 const checks = ['diabetes', 'hipertension', 'glaucoma'];
 
 function leerDatos() {
@@ -24,6 +25,17 @@ function guardarDatos() {
     });
     datos.motivo = document.getElementById('motivo').value;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
+    actualizarProgreso();
+}
+
+function actualizarProgreso() {
+    const total = progresoCampos.length;
+    const completados = progresoCampos.filter(function (id) {
+        return document.getElementById(id).value.trim() !== '';
+    }).length;
+    document.getElementById('progreso-texto').textContent =
+        completados + ' de ' + total + ' campos completados';
+    document.getElementById('progreso-bar').style.width = (completados / total * 100) + '%';
 }
 
 function obtenerAlergias() {
@@ -60,6 +72,7 @@ function cargarFormulario() {
         });
     }
     if (datos.motivo) document.getElementById('motivo').value = datos.motivo;
+    actualizarProgreso();
 }
 
 document.addEventListener('DOMContentLoaded', function () {
