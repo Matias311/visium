@@ -4,100 +4,130 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visium - Ingreso Nuevo Paciente</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- CSS Unificado (Sidebar y Layout) -->
+    <link rel="stylesheet" href="./assets/style/unificado.css">
+    <!-- CSS Específico de la página -->
     <link rel="stylesheet" href="assets/style/nuevo_paciente.css">
 </head>
 <body>
 
-<div class="page-layout">
-    <aside class="sidebar-vacio"></aside>
-    <main class="main-area">
-        <header class="page-header">
-            <div class="header-top">
-                <button type="button" class="btn-icon">&larr;</button>
-                <h1>Ingreso Nuevo Paciente</h1>
-                <input type="search" placeholder="Buscar paciente o ID...">
-                <button type="button" class="btn-nuevo">+ Nuevo Paciente</button>
-                <button type="button" class="btn-icon">&#128276;</button>
-                <span class="avatar"></span>
-                <span>Dr. Smith</span>
+    <div class="layout-unificado">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-eye"></i></div>
+                <div>
+                    <h2>Visium</h2>
+                    <span>Software de Gestión Óptica</span>
+                </div>
             </div>
-            <p class="breadcrumbs"><a href="#">Pacientes</a> / Ingresar Nuevo Paciente</p>
-        </header>
+            <nav class="menu">
+                <a href="./dashboard.html"><i class="fa-solid fa-table-columns"></i><span>Panel de Control</span></a>
+                <a href="./gestionPaciente.html" class="active"><i class="fa-solid fa-user-group"></i><span>Pacientes</span></a>
+                <a href="./gestion_citas.html"><i class="fa-regular fa-calendar"></i><span>Citas</span></a>
+                <a href="./recetas.html"><i class="fa-regular fa-file-lines"></i><span>Ficha</span></a>
+                <a href="#"><i class="fa-solid fa-gear"></i><span>Configuración</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="#"><i class="fa-regular fa-circle-question"></i><span>Soporte</span></a>
+                <a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+            </div>
+        </aside>
 
-        <div class="page-body">
-            <div class="form-column">
-        <section class="form-section">
-            <h2>Datos Personales</h2>
-            <div class="form-grid">
-                <label>Nombre completo<input type="text" id="nombre" placeholder="Ej: Juan Pérez González"></label>
-                <label>RUT<input type="text" id="rut" placeholder="12.345.678-9"></label>
-                <label>Fecha nacimiento<input type="text" id="fecha" placeholder="mm/dd/yyyy"></label>
-                <label>Sexo biológico<select id="sexo">
-                    <option value="">Seleccionar...</option>
-                    <option value="femenino">Femenino</option>
-                    <option value="masculino">Masculino</option>
-                    <option value="no-contestar">Prefiero no contestar</option>
-                </select></label>
-                <label>Teléfono<input type="text" id="telefono" placeholder="+56 9 1234 5678"></label>
-                <label>Email<input type="email" id="email" placeholder="paciente@ejemplo.com"></label>
-            </div>
-        </section>
+        <!-- Contenido Principal -->
+        <div class="contenido-unificado">
+            <header class="page-header">
+                <div class="header-top">
+                    <button type="button" class="btn-icon">&larr;</button>
+                    <h1>Ingreso Nuevo Paciente</h1>
+                    <input type="search" placeholder="Buscar paciente o ID...">
+                    <button type="button" class="btn-nuevo">+ Nuevo Paciente</button>
+                    <button type="button" class="btn-icon">&#128276;</button>
+                    <span class="avatar"></span>
+                    <span>Dr. Smith</span>
+                </div>
+                <p class="breadcrumbs"><a href="#">Pacientes</a> / Ingresar Nuevo Paciente</p>
+            </header>
 
-        <section class="form-section">
-            <h2>Antecedentes</h2>
-            <p class="field-label">Alergias conocidas</p>
-            <div class="tags" id="tags">
-                <span class="tag">Penicilina &times;</span>
-                <span class="tag">Latex &times;</span>
-            </div>
-            <input type="text" id="alergia-input" placeholder="Agregar alergia... (Enter para guardar)">
-            <p class="field-label">Condiciones médicas</p>
-            <div class="checks">
-                <label><input type="checkbox" id="diabetes"> Diabetes</label>
-                <label><input type="checkbox" id="hipertension"> Hipertensión</label>
-                <label><input type="checkbox" id="glaucoma" checked> Glaucoma</label>
-            </div>
-        </section>
+            <div class="page-body">
+                <div class="form-column">
+                    <section class="form-section">
+                        <h2>Datos Personales</h2>
+                        <div class="form-grid">
+                            <label>Nombre completo<input type="text" id="nombre" placeholder="Ej: Juan Pérez González"></label>
+                            <label>RUT<input type="text" id="rut" placeholder="12.345.678-9"></label>
+                            <label>Fecha nacimiento<input type="text" id="fecha" placeholder="mm/dd/yyyy"></label>
+                            <label>Sexo biológico
+                                <select id="sexo">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="femenino">Femenino</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="no-contestar">Prefiero no contestar</option>
+                                </select>
+                            </label>
+                            <label>Teléfono<input type="text" id="telefono" placeholder="+56 9 1234 5678"></label>
+                            <label>Email<input type="email" id="email" placeholder="paciente@ejemplo.com"></label>
+                        </div>
+                    </section>
 
-        <section class="form-section">
-            <h2>Motivo de Consulta</h2>
-            <textarea id="motivo" maxlength="500" placeholder="Describa el motivo principal de la consulta del paciente..."></textarea>
-            <p class="hint">Máximo 500 caracteres</p>
-        </section>
+                    <section class="form-section">
+                        <h2>Antecedentes</h2>
+                        <p class="field-label">Alergias conocidas</p>
+                        <div class="tags" id="tags">
+                            <span class="tag">Penicilina &times;</span>
+                            <span class="tag">Latex &times;</span>
+                        </div>
+                        <input type="text" id="alergia-input" placeholder="Agregar alergia... (Enter para guardar)">
+                        <p class="field-label">Condiciones médicas</p>
+                        <div class="checks">
+                            <label><input type="checkbox" id="diabetes"> Diabetes</label>
+                            <label><input type="checkbox" id="hipertension"> Hipertensión</label>
+                            <label><input type="checkbox" id="glaucoma" checked> Glaucoma</label>
+                        </div>
+                    </section>
 
-        <footer class="action-bar">
-            <p class="required-note">* Campos obligatorios</p>
-            <div class="action-buttons">
-                <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
-                <button type="button" class="btn-secundario">Crear Ficha</button>
-                <button type="button" class="btn-primario">Guardar y Agendar</button>
-            </div>
-        </footer>
-            </div>
+                    <section class="form-section">
+                        <h2>Motivo de Consulta</h2>
+                        <textarea id="motivo" maxlength="500" placeholder="Describa el motivo principal de la consulta del paciente..."></textarea>
+                        <p class="hint">Máximo 500 caracteres</p>
+                    </section>
 
-            <aside class="panel-lateral">
-                <div class="side-card">
-                    <div class="card-head">
-                        <h3>Resumen de Ingreso</h3>
-                        <span class="badge">EN PROGRESO</span>
+                    <footer class="action-bar">
+                        <p class="required-note">* Campos obligatorios</p>
+                        <div class="action-buttons">
+                            <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
+                            <button type="button" class="btn-secundario">Crear Ficha</button>
+                            <button type="button" class="btn-primario">Guardar y Agendar</button>
+                        </div>
+                    </footer>
+                </div>
+
+                <aside class="panel-lateral">
+                    <div class="side-card">
+                        <div class="card-head">
+                            <h3>Resumen de Ingreso</h3>
+                            <span class="badge">EN PROGRESO</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-bar" id="progreso-bar"></div></div>
+                        <p class="progress-text" id="progreso-texto">0 de 7 campos completados</p>
                     </div>
-                    <div class="progress-track"><div class="progress-bar" id="progreso-bar"></div></div>
-                    <p class="progress-text" id="progreso-texto">0 de 7 campos completados</p>
-                </div>
-                <div class="side-card">
-                    <h3>Últimos Pacientes</h3>
-                    <p class="patient-item"><strong>Beatriz Mendoza</strong><br>12.456.789-0</p>
-                    <p class="patient-item"><strong>Carlos Ruiz</strong><br>10.234.567-8</p>
-                </div>
-                <div class="side-card side-card-blue">
-                    <h3>Validación Automática</h3>
-                    <p>El RUT se validará automáticamente al ingresarlo. Verifique el dígito verificador antes de continuar.</p>
-                </div>
-            </aside>
+                    <div class="side-card">
+                        <h3>Últimos Pacientes</h3>
+                        <p class="patient-item"><strong>Beatriz Mendoza</strong><br>12.456.789-0</p>
+                        <p class="patient-item"><strong>Carlos Ruiz</strong><br>10.234.567-8</p>
+                    </div>
+                    <div class="side-card side-card-blue">
+                        <h3>Validación Automática</h3>
+                        <p>El RUT se validará automáticamente al ingresarlo. Verifique el dígito verificador antes de continuar.</p>
+                    </div>
+                </aside>
+            </div>
         </div>
-    </main>
-</div>
+    </div>
 
-<script src="assets/js/nuevo_paciente.js"></script>
+    <script src="assets/js/nuevo_paciente.js"></script>
 </body>
 </html>
