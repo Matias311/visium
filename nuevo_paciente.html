@@ -23,8 +23,37 @@
             </div>
             <p class="breadcrumbs"><a href="#">Pacientes</a> / Ingresar Nuevo Paciente</p>
         </header>
+
+        <section class="form-section">
+            <h2>Datos Personales</h2>
+            <div class="form-grid">
+                <label>Nombre completo<input type="text" id="nombre" placeholder="Ej: Juan Pérez González"></label>
+                <label>RUT<input type="text" id="rut" placeholder="12.345.678-9"></label>
+                <label>Fecha nacimiento<input type="text" id="fecha" placeholder="mm/dd/yyyy"></label>
+                <label>Sexo biológico<select id="sexo"><option value="">Seleccionar...</option></select></label>
+                <label>Teléfono<input type="text" id="telefono" placeholder="+56 9 1234 5678"></label>
+                <label>Email<input type="email" id="email" placeholder="paciente@ejemplo.com"></label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Antecedentes</h2>
+            <p class="field-label">Alergias conocidas</p>
+            <div class="tags" id="tags">
+                <span class="tag">Penicilina &times;</span>
+                <span class="tag">Latex &times;</span>
+            </div>
+            <input type="text" id="alergia-input" placeholder="Agregar alergia... (Enter para guardar)">
+            <p class="field-label">Condiciones médicas</p>
+            <div class="checks">
+                <label><input type="checkbox" id="diabetes"> Diabetes</label>
+                <label><input type="checkbox" id="hipertension"> Hipertensión</label>
+                <label><input type="checkbox" id="glaucoma" checked> Glaucoma</label>
+            </div>
+        </section>
     </main>
 </div>
 
+<script src="assets/js/nuevo_paciente.js"></script>
 </body>
 </html>

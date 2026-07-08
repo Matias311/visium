@@ -1,0 +1,92 @@
+const STORAGE_KEY = 'visium-nuevo-paciente';
+
+const campos = ['nombre', 'rut', 'fecha', 'telefono', 'email'];
+const checks = ['diabetes', 'hipertension', 'glaucoma'];
+
+function leerDatos() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+        return {};
+    }
+}
+
+function guardarDatos() {
+    const datos = {};
+    campos.forEach(function (id) {
+        datos[id] = document.getElementById(id).value;
+    });
+    datos.sexo = document.getElementById('sexo').value;
+    datos.alergias = obtenerAlergias();
+    datos.condiciones = {};
+    checks.forEach(function (id) {
+        datos.condiciones[id] = document.getElementById(id).checked;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
+}
+
+function obtenerAlergias() {
+    return Array.from(document.querySelectorAll('#tags .tag')).map(function (tag) {
+        return tag.dataset.alergia;
+    });
+}
+
+function crearTag(nombre) {
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.dataset.alergia = nombre;
+    tag.textContent = nombre + ' \u00d7';
+    tag.addEventListener('click', function () {
+        tag.remove();
+        guardarDatos();
+    });
+    document.getElementById('tags').appendChild(tag);
+}
+
+function cargarFormulario() {
+    const datos = leerDatos();
+    campos.forEach(function (id) {
+        if (datos[id]) document.getElementById(id).value = datos[id];
+    });
+    if (datos.sexo) document.getElementById('sexo').value = datos.sexo;
+    if (datos.alergias && datos.alergias.length) {
+        document.getElementById('tags').innerHTML = '';
+        datos.alergias.forEach(crearTag);
+    }
+    if (datos.condiciones) {
+        checks.forEach(function (id) {
+            document.getElementById(id).checked = !!datos.condiciones[id];
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    cargarFormulario();
+
+    campos.forEach(function (id) {
+        document.getElementById(id).addEventListener('input', guardarDatos);
+    });
+    document.getElementById('sexo').addEventListener('change', guardarDatos);
+    checks.forEach(function (id) {
+        document.getElementById(id).addEventListener('change', guardarDatos);
+    });
+
+    document.querySelectorAll('#tags .tag').forEach(function (tag) {
+        const nombre = tag.textContent.replace('\u00d7', '').trim();
+        tag.dataset.alergia = nombre;
+        tag.addEventListener('click', function () {
+            tag.remove();
+            guardarDatos();
+        });
+    });
+
+    document.getElementById('alergia-input').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const valor = e.target.value.trim();
+        if (!valor) return;
+        if (!obtenerAlergias().includes(valor)) crearTag(valor);
+        e.target.value = '';
+        guardarDatos();
+    });
+});
