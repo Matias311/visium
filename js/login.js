@@ -5,7 +5,7 @@ function logueado(e) {
   const clave = document.getElementById("password").value
 
   if(user === "prueba1@gmail.com" && clave === "prueba123"){
-    window.location="./index.html";
+    window.location="./dashboard.html";
   }else{
      alert("Datos incorrectos")
   }

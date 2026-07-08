@@ -1,0 +1,139 @@
+/* ========================================================
+   1. RESET GLOBAL (Elimina los espacios en blanco rebeldes)
+   ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7fb;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ========================================================
+   2. LAYOUT PRINCIPAL (El esqueleto de la página)
+   ======================================================== */
+.layout-unificado {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+.contenido-unificado {
+    flex: 1;
+    min-width: 0; /* Evita que el contenido desborde la pantalla */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================================
+   3. ESTILOS DEL SIDEBAR
+   ======================================================== */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    flex-shrink: 0; /* Evita que el sidebar se aplaste */
+    z-index: 100;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 10px 25px 10px;
+}
+
+.sidebar .logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #0b5ed7;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.sidebar .logo h2 {
+    color: #0b5ed7;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebar .logo span {
+    font-size: 11px;
+    color: #888;
+    display: block;
+}
+
+.sidebar .menu {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.sidebar .menu a,
+.sidebar .sidebar-bottom a {
+    border-radius: 12px;
+    margin: 5px 0;
+    text-decoration: none;
+    color: #4b5563;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+}
+
+.sidebar .menu a:hover,
+.sidebar .sidebar-bottom a:hover {
+    background: #eef5ff;
+    color: #0b5ed7;
+    transform: translateX(4px);
+}
+
+.sidebar .menu a.active {
+    background: #eef5ff;
+    color: #0b5ed7;
+    font-weight: 600;
+}
+
+.sidebar .menu a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #0b5ed7;
+    border-radius: 4px;
+}
+
+.sidebar i {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 15px;
+    margin-top: 15px;
+}
