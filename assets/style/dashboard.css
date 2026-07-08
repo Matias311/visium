@@ -1103,7 +1103,17 @@ ul {
   justify-content: center;
   flex-shrink: 0;
 }
-
+@media (max-width: 768px) {
+    .card-paciente {
+        width: 100% !important; /* Deja que ocupe todo el espacio disponible */
+        min-width: auto;
+    }
+    .agenda-container {
+        width: 100% !important;
+        min-width: auto;
+        margin-left: 0; /* Ajusta márgenes que empujan el diseño */
+    }
+}
 
 
 
