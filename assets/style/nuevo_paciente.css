@@ -161,3 +161,68 @@ body {
     font-size: 14px;
     color: #374151;
 }
+
+.form-section textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px 12px;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+}
+
+.required-note {
+    margin: 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-cancelar,
+.btn-secundario,
+.btn-primario {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancelar,
+.btn-secundario {
+    background: #fff;
+    border: 1px solid #dce4ef;
+    color: #374151;
+}
+
+.btn-primario {
+    background: #1d4ed8;
+    border: none;
+    color: #fff;
+}

@@ -22,6 +22,7 @@ function guardarDatos() {
     checks.forEach(function (id) {
         datos.condiciones[id] = document.getElementById(id).checked;
     });
+    datos.motivo = document.getElementById('motivo').value;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
 }
 
@@ -58,6 +59,7 @@ function cargarFormulario() {
             document.getElementById(id).checked = !!datos.condiciones[id];
         });
     }
+    if (datos.motivo) document.getElementById('motivo').value = datos.motivo;
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -67,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById(id).addEventListener('input', guardarDatos);
     });
     document.getElementById('sexo').addEventListener('change', guardarDatos);
+    document.getElementById('motivo').addEventListener('input', guardarDatos);
     checks.forEach(function (id) {
         document.getElementById(id).addEventListener('change', guardarDatos);
     });
@@ -88,5 +91,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!obtenerAlergias().includes(valor)) crearTag(valor);
         e.target.value = '';
         guardarDatos();
+    });
+
+    document.getElementById('btn-cancelar').addEventListener('click', function () {
+        if (!confirm('¿Desea cancelar y borrar los datos del formulario?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
     });
 });
