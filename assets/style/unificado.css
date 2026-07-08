@@ -137,3 +137,14 @@ body {
     padding-top: 15px;
     margin-top: 15px;
 }
+
+/* Breakpoint para tablets/móvile */
+@media (max-width: 768px) {
+    .layout-unificado {
+        flex-direction: column; /* Apila el sidebar y el contenido */
+    }
+    .sidebar {
+        width: 100%; /* Ocultarlo o ponerlo horizontal */
+        height: auto;
+    }
+}
