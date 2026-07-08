@@ -253,6 +253,14 @@ const modal = document.getElementById("patientModal");
 
 const addButton = document.querySelector(".add-patient");
 
+if (addButton) {
+    addButton.onclick = () => {
+        window.location.href = "./nuevo_paciente.html";
+    };
+}
+
+/* const addButton = document.querySelector(".add-patient");
+
 addButton.onclick = () => {
 
     editingIndex = -1;
@@ -262,15 +270,15 @@ addButton.onclick = () => {
     modal.classList.add("show");
 
 };
-
-const closeModal = document.getElementById("closeModal");
+ */
+/* const closeModal = document.getElementById("closeModal");
 
 addButton.onclick = () => {
 
     modal.classList.add("show");
 
 };
-
+ */
 closeModal.onclick = () => {
 
     modal.classList.remove("show");
